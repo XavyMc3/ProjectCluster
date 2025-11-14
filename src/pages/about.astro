@@ -1,70 +1,76 @@
 ---
 import BaseLayout from "@layout/BaseLayout.astro";
 import type { WithContext, Thing } from "schema-dts";
+import { ScatterPlot } from "@visualizations/ScatterPlot";
+import { ClusterBarChart } from "@visualizations/ClusterBarChart";
+import { VariableDistribution } from "@visualizations/VariableDistribution";
 
-// Data describing the "About" section content
-const aboutData = {
-  title: "DataNova,",
-  description:
-    "founded in 2018, is a leading provider of powerful analytics tools that transform your Excel workspace into a comprehensive analytics powerhouse, making data analysis accessible and actionable for businesses worldwide.",
-  statistics: [
+// Resultados de ejemplo (mock)
+const mockResults = {
+  algorithm: "K-Means",
+  nClusters: 3,
+  datasetInfo: {
+    filename: "clientes_ejemplo.csv",
+    rows: 50,
+    variables: ["edad", "ingresos_anuales", "gasto_mensual"]
+  },
+  metrics: {
+    silhouette_score: 0.6234,
+    davies_bouldin_score: 0.7821,
+    calinski_harabasz_score: 156.45,
+    inertia: 12456.78
+  },
+  clusterStats: [
     {
-      label: "Industry Sectors Served",
-      value: "15+",
+      label: 0,
+      name: "Clientes Jóvenes Económicos",
+      size: 18,
+      percentage: 36.0,
+      edad_mean: 26.5,
+      ingresos_anuales_mean: 38500,
+      gasto_mensual_mean: 480
     },
     {
-      label: "Data Points Processed",
-      value: "Billions",
+      label: 1,
+      name: "Clientes Premium",
+      size: 14,
+      percentage: 28.0,
+      edad_mean: 48.2,
+      ingresos_anuales_mean: 92000,
+      gasto_mensual_mean: 1350
     },
     {
-      label: "Custom Reports Generated",
-      value: "500,000+",
-    },
-  ],
+      label: 2,
+      name: "Clientes Medios",
+      size: 18,
+      percentage: 36.0,
+      edad_mean: 35.8,
+      ingresos_anuales_mean: 55000,
+      gasto_mensual_mean: 720
+    }
+  ]
 };
 
-// Data describing the expertise section
-const expertiseData = {
-  title: "Our Expertise:",
-  expertise: [
-    {
-      title: "AI-Powered Insights:",
-      description:
-        "Uncover deep insights and predict trends with advanced AI algorithms for proactive decision-making.",
-    },
-    {
-      title: "Real-Time Data Visualization:",
-      description:
-        "Transform data into interactive visuals, tracking key metrics in real-time for actionable insights.",
-    },
-    {
-      title: "Predictive Analytics Engine:",
-      description:
-        "Leverage machine learning to forecast trends and identify opportunities, staying ahead of the curve.",
-    },
-  ],
-};
-
-// SEO metadata for the page
+// SEO metadata
 const seo = {
-  title: "About DataNova",
-  description: "Learn more about DataNova, the analytics platform that transforms your Excel data with advanced insights and predictive models.",
+  title: "Ver Resultados | Sistema de Clustering",
+  description: "Visualiza los resultados de tu análisis de segmentación de clientes con métricas de calidad y estadísticas detalladas.",
 };
 
-// Schema.org metadata for SEO
+// Schema.org metadata
 const schema: WithContext<Thing> = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "inLanguage": "en-US",
+  "inLanguage": "es-ES",
   "@id": Astro.url.href,
   "url": Astro.url.href,
-  "name": "About DataNova",
-  "description": "Get to know DataNova, the powerful analytics platform for Excel that enables businesses to make data-driven decisions quickly with no coding required.",
+  "name": "Resultados del Análisis de Clustering",
+  "description": "Resultados detallados del análisis de segmentación de clientes mediante clustering.",
   "isPartOf": {
     "@type": "WebSite",
     "url": `${Astro.site}`,
-    "name": "DataNova",
-    "description": "DataNova Analytics Inc. provides advanced analytics for Excel to help businesses unlock actionable insights quickly with no coding required."
+    "name": "Sistema de Clustering",
+    "description": "Plataforma de análisis de clustering para segmentación de clientes"
   }
 };
 ---
@@ -72,89 +78,263 @@ const schema: WithContext<Thing> = {
 <BaseLayout seo={seo} schema={schema}>
   <section class="mx-auto max-w-[85rem] px-4 pb-12 pt-48 sm:px-6 lg:px-8">
     <div class="max-w-7xl">
-      <div class="mx-auto max-w-2xl lg:mx-0">
-        <h1
-          class="text-balance text-4xl text-slate-800 sm:text-5xl md:text-6xl lg:text-7xl"
-        >
-          {aboutData.title}
+      <!-- Header con Info del Análisis -->
+      <div class="mb-8">
+        <h1 class="text-4xl font-bold text-slate-900 dm-sans mb-4">
+          Resultados del Análisis de Clustering
         </h1>
-        <p
-          class="mt-8 text-pretty text-lg font-medium text-slate-700 sm:text-xl/8"
-        >
-          {aboutData.description}
-        </p>
+        <div class="flex flex-wrap items-center gap-4 text-sm text-slate-600">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-teal-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span><strong>Dataset:</strong> {mockResults.datasetInfo.filename}</span>
+          </div>
+          <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-teal-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              </svg>
+              <span><strong>Algoritmo:</strong> <span data-algorithm>{mockResults.algorithm}</span></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-teal-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+              </svg>
+              <span><strong>Clusters:</strong> <span data-n-clusters>{mockResults.nClusters}</span></span>
+            </div>
+        </div>
       </div>
 
-      {/* Statistics Section */}
-      <div class="mx-auto mt-10 max-w-2xl lg:mx-0 lg:max-w-none">
-        <dl
-          class="mt-16 grid grid-cols-1 gap-8 sm:mt-20 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {
-            aboutData.statistics.map((stat) => (
-              <div class="flex flex-col-reverse gap-1">
-                <dt class="text-base/7 text-slate-700">{stat.label}</dt>
-                <dd class="text-4xl font-semibold tracking-tight text-slate-800">
-                  {stat.value}
-                </dd>
-              </div>
-            ))
-          }
-        </dl>
+      <!-- Métricas de Calidad -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div class="bg-white border border-slate-200 rounded-lg p-6">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-medium text-slate-600">Silhouette Score</h3>
+            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Bueno</span>
+          </div>
+          <p class="text-3xl font-bold text-slate-900" data-silhouette>{mockResults.metrics.silhouette_score.toFixed(3)}</p>
+          <p class="text-xs text-slate-500 mt-1">Mayor es mejor (max: 1.0)</p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-lg p-6">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-medium text-slate-600">Davies-Bouldin</h3>
+            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Bueno</span>
+          </div>
+          <p class="text-3xl font-bold text-slate-900" data-davies-bouldin>{mockResults.metrics.davies_bouldin_score.toFixed(3)}</p>
+          <p class="text-xs text-slate-500 mt-1">Menor es mejor</p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-lg p-6">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-medium text-slate-600">Calinski-Harabasz</h3>
+            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Bueno</span>
+          </div>
+          <p class="text-3xl font-bold text-slate-900" data-calinski>{mockResults.metrics.calinski_harabasz_score.toFixed(1)}</p>
+          <p class="text-xs text-slate-500 mt-1">Mayor es mejor</p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-lg p-6">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-medium text-slate-600">Inercia</h3>
+            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Info</span>
+          </div>
+          <p class="text-3xl font-bold text-slate-900" data-inertia>{mockResults.metrics.inertia.toFixed(0)}</p>
+          <p class="text-xs text-slate-500 mt-1">Suma de distancias</p>
+        </div>
       </div>
+
+      <!-- Interpretación de Métricas -->
+      <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-12">
+        <div class="flex items-start gap-3">
+          <svg class="w-6 h-6 text-blue-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div>
+            <h4 class="font-semibold text-blue-900 mb-2">Interpretación de Resultados</h4>
+            <p class="text-sm text-blue-800">
+              Los clusters obtenidos tienen <strong>buena calidad</strong>. El Silhouette Score de {mockResults.metrics.silhouette_score.toFixed(3)} indica que los grupos están bien definidos y separados. El índice Davies-Bouldin de {mockResults.metrics.davies_bouldin_score.toFixed(3)} confirma una separación aceptable entre clusters.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estadísticas por Cluster -->
+      <div class="mb-12">
+        <h2 class="text-2xl font-semibold text-slate-900 mb-6">Análisis por Segmento</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {mockResults.clusterStats.map((cluster, idx) => (
+            <div class="bg-white border-2 border-teal-500 rounded-lg p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-slate-900">{cluster.name}</h3>
+                <span class="text-2xl font-bold text-teal-700">#{cluster.label}</span>
+              </div>
+              
+              <div class="mb-4 p-3 bg-teal-50 rounded-lg">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm text-slate-600">Clientes</span>
+                  <span class="text-xl font-bold text-slate-900">{cluster.size}</span>
+                </div>
+                <div class="mt-1 text-xs text-slate-500">
+                  {cluster.percentage.toFixed(1)}% del total
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <div>
+                  <div class="flex justify-between text-sm mb-1">
+                    <span class="text-slate-600">Edad promedio</span>
+                    <span class="font-medium text-slate-900">{cluster.edad_mean.toFixed(1)} años</span>
+                  </div>
+                </div>
+                
+                <div>
+                  <div class="flex justify-between text-sm mb-1">
+                    <span class="text-slate-600">Ingresos anuales</span>
+                    <span class="font-medium text-slate-900">${cluster.ingresos_anuales_mean.toLocaleString()}</span>
+                  </div>
+                </div>
+                
+                <div>
+                  <div class="flex justify-between text-sm mb-1">
+                    <span class="text-slate-600">Gasto mensual</span>
+                    <span class="font-medium text-slate-900">${cluster.gasto_mensual_mean.toFixed(0)}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Visualización Scatter Plot -->
+      <div class="mb-12">
+        <ScatterPlot client:load />
+      </div>
+
+      <!-- Distribución por Cluster -->
+      <div class="mb-12">
+        <ClusterBarChart client:load />
+      </div>
+
+      <!-- Distribución por Variable -->
+      <div class="mb-12">
+        <VariableDistribution client:load />
+      </div>
+
+      <!-- Acciones -->
+      <div class="flex flex-wrap gap-4">
+        <button 
+          onclick="alert('Exportando resultados a CSV...')"
+          class="flex items-center gap-2 bg-teal-800 text-white px-6 py-3 rounded-lg font-medium hover:bg-teal-700 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          Exportar CSV
+        </button>
+        
+        <button 
+          onclick="alert('Exportando resultados a JSON...')"
+          class="flex items-center gap-2 bg-slate-700 text-white px-6 py-3 rounded-lg font-medium hover:bg-slate-600 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" />
+          </svg>
+          Exportar JSON
+        </button>
+
+        <a 
+          href="/downloads/editions"
+          class="flex items-center gap-2 border-2 border-slate-300 text-slate-700 px-6 py-3 rounded-lg font-medium hover:bg-slate-50 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Nuevo Análisis
+        </a>
+
+        <a 
+          href="/"
+          class="flex items-center gap-2 border-2 border-slate-300 text-slate-700 px-6 py-3 rounded-lg font-medium hover:bg-slate-50 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          Volver al Inicio
+        </a>
+      </div>
+
     </div>
   </section>
 
-  {/* Expertise Section */}
-  <section class="mx-auto max-w-[85rem] px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
-    <div
-      class="group relative isolate overflow-hidden rounded-3xl bg-teal-200 p-5 sm:p-11"
-    >
-      <div
-        class="group pointer-events-none absolute inset-0 -top-[10%] h-[120%] w-full rounded-xl bg-linear-to-r/oklch from-teal-200 to-off-white opacity-0 transition duration-1000 group-hover:opacity-100"
-      >
-      </div>
-      <div class="svgBlock mx-auto max-w-7xl">
-        <h2
-          class="relative text-balance pl-4 text-2xl font-semibold text-slate-800 md:text-3xl md:leading-tight"
-        >
-          {expertiseData.title}
-        </h2>
-        <dl
-          class="relative mt-10 grid max-w-xl grid-cols-1 items-start text-base/7 text-slate-600 sm:max-w-none lg:grid-flow-row-dense lg:auto-rows-fr lg:grid-cols-3"
-        >
-          {
-            expertiseData.expertise.map((item, index) => (
-              <div
-                class={`px-5 py-5 sm:px-10 lg:py-0 ${index === 1 ? "h-full border-y border-dashed border-slate-400 lg:border-x lg:border-y-0" : ""}`}
-              >
-                <dt class="text-balance text-lg font-semibold text-slate-600">
-                  {item.title}
-                </dt>
-                <dd class="mt-2 text-pretty text-slate-500">
-                  {item.description}
-                </dd>
-              </div>
-            ))
-          }
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <style>
-    .svgBlock::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: url(/guilloche.svg);
-      background-repeat: repeat;
-      background-position: right top;
-      background-size: 20px, 20px;
-      opacity: 0.075;
-      background-clip: padding-box;
-      mask-image: linear-gradient(270deg, rgb(0, 0, 0), rgba(0, 0, 0, 0));
-      pointer-events: none;
+  <script>
+    // Load real results from sessionStorage
+    const resultsRaw = sessionStorage.getItem('clustering_results');
+    const algorithm = sessionStorage.getItem('clustering_algorithm');
+    const filename = sessionStorage.getItem('clustering_filename');
+    const selectedVarsRaw = sessionStorage.getItem('clustering_selected_vars');
+    const dataWithLabelsRaw = sessionStorage.getItem('clustering_data_with_labels');
+    
+    // VERIFICACIÓN FASE 1: Verificar que datos completos lleguen correctamente
+    console.log('=== VERIFICACIÓN FASE 1 ===');
+    console.log('✓ clustering_results:', resultsRaw ? 'Presente' : '❌ Falta');
+    console.log('✓ clustering_algorithm:', algorithm || '❌ Falta');
+    console.log('✓ clustering_data_with_labels:', dataWithLabelsRaw ? 'Presente' : '❌ Falta');
+    
+    if (dataWithLabelsRaw) {
+      const dataWithLabels = JSON.parse(dataWithLabelsRaw);
+      console.log('📊 Estructura de data_with_clusters:');
+      console.log('  - Datos (matriz):', dataWithLabels.data ? `${dataWithLabels.data.length} filas` : '❌');
+      console.log('  - Labels:', dataWithLabels.labels ? `${dataWithLabels.labels.length} labels` : '❌');
+      console.log('  - Columnas:', dataWithLabels.columns || '❌');
+      console.log('✅ FASE 1 COMPLETADA: Datos listos para visualizaciones');
+    } else {
+      console.log('⚠️ FASE 1 INCOMPLETA: data_with_clusters no está en sessionStorage');
     }
-  </style>
+    console.log('==========================')
+
+    if (resultsRaw && algorithm) {
+      const results = JSON.parse(resultsRaw);
+      const selectedVars = selectedVarsRaw ? JSON.parse(selectedVarsRaw) : [];
+      
+      // Update dataset info
+      const filenameEl = document.querySelector('[id^="filename"]');
+      if (filenameEl) filenameEl.textContent = filename || 'dataset.csv';
+
+      const algorithmEls = document.querySelectorAll('[data-algorithm]');
+      algorithmEls.forEach(el => {
+        el.textContent = algorithm.toUpperCase();
+      });
+
+      const nClustersEl = document.querySelector('[data-n-clusters]');
+      if (nClustersEl) nClustersEl.textContent = results.n_clusters || 'N/A';
+
+      // Update metrics
+      if (results.metrics) {
+        const silhouetteEl = document.querySelector('[data-silhouette]');
+        if (silhouetteEl && results.metrics.silhouette_score) {
+          silhouetteEl.textContent = results.metrics.silhouette_score.toFixed(3);
+        }
+
+        const daviesBouldinEl = document.querySelector('[data-davies-bouldin]');
+        if (daviesBouldinEl && results.metrics.davies_bouldin_score) {
+          daviesBouldinEl.textContent = results.metrics.davies_bouldin_score.toFixed(3);
+        }
+
+        const calinskiEl = document.querySelector('[data-calinski]');
+        if (calinskiEl && results.metrics.calinski_harabasz_score) {
+          calinskiEl.textContent = results.metrics.calinski_harabasz_score.toFixed(1);
+        }
+
+        const inertiaEl = document.querySelector('[data-inertia]');
+        if (inertiaEl && results.inertia) {
+          inertiaEl.textContent = results.inertia.toFixed(0);
+        }
+      }
+
+      // Update cluster stats if available
+      if (results.cluster_stats && results.cluster_stats.length > 0) {
+        console.log('Resultados reales cargados:', results);
+        // Aquí podrías actualizar las cards de clusters con datos reales
+        // Por ahora mantenemos los datos mock en la visualización
+      }
+    }
+  </script>
 </BaseLayout>

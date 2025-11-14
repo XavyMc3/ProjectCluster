@@ -5,46 +5,46 @@ import image_2 from "@images/graph.webp";
 import image_3 from "@images/dashboard.webp";
 
 // Content for the section title and subtitle
-const title = `<span class="text-teal-700">Data</span><span class="font-normal text-slate-400">Nova</span>'s Powerful Analytics Suite`;
-const subTitle = `Discover how DataNova transforms your Excel workspace into a comprehensive analytics powerhouse, making data analysis accessible and actionable.`;
+const title = `<span class="text-teal-700">Clustering</span> Inteligente para Segmentación de Clientes`;
+const subTitle = `Descubre patrones ocultos en tus datos de clientes con algoritmos avanzados de clustering. Análisis profesional sin necesidad de programar.`;
 
 // Features list for displaying the key highlights
 
 const features = [
   {
-    title: "Native Excel integration", // Feature title
+    title: "Carga de Datos Simple", // Feature title
     description:
-      "Work directly in Excel with our native toolbar and custom functions", // Feature description
+      "Carga archivos CSV o Excel con drag & drop. Validación automática y preview instantáneo de tus datos.", // Feature description
     image: image_1, // Associated image
     class:
       "content-center border-b border-dashed border-slate-400 py-5 sm:col-span-2 sm:p-5", // Custom CSS classes for layout and styling
     alignment: "mx-auto mt-10 rounded-xl shadow-lg sm:w-[75%]", // Alignment and styling for the image
   },
   {
-    title: "Comprehensive analytics suite",
-    description: `Choose from <span class="font-bold">30+</span> statistical models and <span class="font-bold">25+</span> visualization templates to unlock insights from any dataset.`,
+    title: "Algoritmos Avanzados",
+    description: `Elige entre <span class="font-bold">K-Means</span> y <span class="font-bold">DBSCAN</span> para encontrar los segmentos perfectos en tus datos de clientes.`,
     image: image_2,
     class: "content-center py-5 sm:row-start-2 sm:p-5 sm:py-10",
     alignment:
       "ml-auto mr-auto mt-10 w-[65%] rounded-xl shadow-lg sm:ml-0 sm:w-[45%]",
   },
   {
-    title: "Smart analysis tools",
+    title: "Visualizaciones Interactivas",
     description:
-      "Let AI do the heavy lifting. Automatically detect patterns, spot anomalies, and get accurate forecasts from your historical data.",
+      "Gráficos profesionales con Nivo que muestran tus clusters de forma clara. Exporta resultados en CSV, JSON o reportes PDF.",
     image: image_3,
     class:
       "content-center border-t border-dashed border-slate-400 py-5 sm:row-span-2 sm:row-start-2 sm:border-l sm:border-t-0 sm:p-5 sm:text-right",
     alignment: "ml-auto mr-auto mt-10 w-[80%] rounded-xl shadow-lg sm:mr-0",
   },
   {
-    title: "And more...",
+    title: "Y mucho más...",
     class: "content-center border-t border-dashed border-slate-400 py-5 sm:p-5",
     moreFeatures: [
-      "Works seamlessly with all modern Excel versions (2013+) on both Windows and Mac",
-      "Build interactive dashboards that update in real-time as your data changes",
-      "Access your insights anywhere through cloud integration with Google Sheets and OneDrive",
-      "Create custom reports that tell your data's story exactly how you want",
+      "Métricas de calidad automáticas (Silhouette Score, Davies-Bouldin Index)",
+      "Detección de outliers y puntos de ruido en tus datos",
+      "Análisis estadístico por cada segmento identificado",
+      "Backend Python con scikit-learn para resultados precisos",
     ],
   },
 ];

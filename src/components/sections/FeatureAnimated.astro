@@ -4,12 +4,12 @@ import FeatureCard from "@common/FeatureCard.astro";
 import Button from "@ui/Button.astro";
 
 // Content for the section title and subtitle
-const title = "Turn Historical Data into Tomorrow's Decisions";
+const title = "Proceso Simple de 3 Pasos";
 const subTitle =
-  "Leverage advanced statistics and ML to uncover hidden patterns in your data. Make confident decisions backed by proven forecasting models. Our predictive engine analyzes thousands of data points to help you anticipate market changes and stay ahead of the competition.";
+  "Desde cargar tus datos hasta obtener insights accionables. Nuestro sistema automatizado maneja todo el proceso de clustering mientras tú te enfocas en tomar decisiones estratégicas basadas en los resultados.";
 
 // Call-to-action configuration for the tertiary button
-const tertiaryCTA = { text: "Learn More", href: "#" };
+const tertiaryCTA = { text: "Comenzar Análisis", href: "/platform" };
 ---
 
 <section
@@ -69,7 +69,7 @@ const tertiaryCTA = { text: "Learn More", href: "#" };
 
       <FeatureCard
         icon="dataBase"
-        description="Clean, organize, and prepare raw data for analysis."
+        description="Carga tus datos CSV o Excel con clientes y sus características."
         styleClass=""
       />
 
@@ -97,7 +97,7 @@ const tertiaryCTA = { text: "Learn More", href: "#" };
       {/* Second Feature Card */}
       <FeatureCard
         icon="brain"
-        description="Use statistical models to identify key patterns and trends."
+        description="Algoritmos de clustering identifican automáticamente segmentos de clientes."
         styleClass="self-center"
       />
 
@@ -125,7 +125,7 @@ const tertiaryCTA = { text: "Learn More", href: "#" };
       {/* Third Feature Card */}
       <FeatureCard
         icon="lightbulb"
-        description="Convert insights into visuals and actionable decisions."
+        description="Visualiza resultados y exporta insights para decisiones estratégicas."
         styleClass="self-end"
       />
     </div>

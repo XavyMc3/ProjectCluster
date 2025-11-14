@@ -1,4 +1,6 @@
 export const navigationLinks = [
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "/platform", label: "Cargar Datos" },
+  { href: "/downloads/editions", label: "Configurar Análisis" },
+  { href: "/about", label: "Ver Resultados" },
+  { href: "/contact", label: "Contacto" },
 ];

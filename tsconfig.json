@@ -31,6 +31,9 @@
       ],
       "@utils/*": [
         "src/utils/*"
+      ],
+      "@visualizations/*": [
+        "src/components/visualizations/*"
       ]
     },
     "jsx": "react-jsx",
